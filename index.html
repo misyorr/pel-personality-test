@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174b3b">
+<title>测测你的更像PEL里面的谁？</title>
+<style>
+:root{
+  --green:#174b3b;--green2:#23664f;--mint:#e8f2ec;--mint2:#d5e7dc;
+  --paper:#fbfdfb;--ink:#18352b;--muted:#71857b;--line:#dce8e0;
+  --gold:#c5a66b;--white:#fff;--shadow:0 18px 50px rgba(21,67,49,.10)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(135deg,#f5faf6 0%,#edf5ef 52%,#f9fbf8 100%);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;cursor:pointer}
+.page{width:min(920px,calc(100% - 32px));margin:0 auto;padding:28px 0 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;color:var(--green)}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-size:17px;box-shadow:0 5px 14px #174b3b30}
+.top-note{font-size:12px;color:var(--muted);letter-spacing:.12em}
+.panel{background:rgba(255,255,255,.9);border:1px solid #e3eee6;border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.hero{padding:clamp(28px,6vw,64px);position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;width:300px;height:300px;border:1px solid #dcebe1;border-radius:50%;right:-105px;top:-135px;z-index:-1;box-shadow:0 0 0 25px #f3f8f4,0 0 0 26px #e7f0e9,0 0 0 55px #f7faf7}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green2);font-size:12px;font-weight:800;letter-spacing:.16em;background:var(--mint);padding:8px 12px;border-radius:999px}
+.eyebrow i{width:6px;height:6px;background:var(--gold);border-radius:50%}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.17;letter-spacing:-.04em;margin:22px 0 14px;color:var(--green)}
+h1 span{display:block;color:#7a9c88;font-size:.62em;letter-spacing:.06em;margin-top:8px}
+.lead{max-width:610px;color:#61766a;line-height:1.9;font-size:15px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
+.creator-note{margin:-12px 0 18px;color:#e33b3b;font-size:11px;line-height:1.7;font-weight:600}.creator-note span{color:#111;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+.creator-note p{margin:0 0 7px}
+.creator-note p:last-child{margin-bottom:0}
+.creator-note span{display:inline;color:#111;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+.stat{border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:10px 14px;font-size:12px;color:var(--muted)}
+.stat b{color:var(--green);font-size:15px;margin-right:4px}
+.primary,.secondary{border:0;border-radius:13px;padding:14px 23px;font-weight:800;transition:.2s}
+.primary{background:var(--green);color:white;box-shadow:0 8px 18px #174b3b25}
+.primary:hover{background:var(--green2);transform:translateY(-2px)}
+.secondary{background:var(--mint);color:var(--green)}
+.secondary:hover{background:var(--mint2)}
+.disclaimer{font-size:11px;color:#91a197;line-height:1.7;margin-top:22px}
+.quiz{padding:clamp(22px,5vw,44px)}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--green2)}
+.counter{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:7px;background:#edf3ee;border-radius:99px;overflow:hidden;margin-bottom:30px}
+.progress-fill{height:100%;width:5%;background:linear-gradient(90deg,var(--green),#79a78a);border-radius:99px;transition:width .35s}
+.question-number{font-size:12px;color:#91a197;letter-spacing:.14em;margin-bottom:10px}
+.question-title{font-size:clamp(22px,4vw,30px);line-height:1.45;margin:0 0 10px;color:var(--green)}
+.question-sub{font-size:13px;color:var(--muted);margin:0 0 25px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{min-height:76px;text-align:left;padding:16px 17px;border:1px solid var(--line);border-radius:15px;background:#fff;color:#40594d;display:flex;gap:13px;align-items:flex-start;transition:.18s}
+.option:hover{border-color:#9dbba7;transform:translateY(-2px);background:#fbfefb}
+.option.selected{border:1.5px solid var(--green);background:#edf6ef;box-shadow:inset 0 0 0 1px #174b3b10}
+.option-letter{width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:#f0f5f1;color:#6e8b78;display:grid;place-items:center;font-size:12px;font-weight:800}
+.option.selected .option-letter{background:var(--green);color:white}
+.option-text{font-size:14px;line-height:1.65;padding-top:2px}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+.text-btn{border:0;background:transparent;color:#829389;padding:12px 4px}
+.text-btn:disabled{opacity:.35;cursor:not-allowed}
+.result{padding:clamp(18px,4vw,38px)}
+.result-top{text-align:center;padding:20px 10px 26px}
+.result-label{font-size:11px;letter-spacing:.22em;color:#8aa293;font-weight:800}
+.result-title{font-size:clamp(28px,5vw,42px);color:var(--green);margin:12px 0 8px}
+.result-intro{font-size:13px;color:var(--muted)}
+.poster{border:1px solid #dce9df;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#f8fcf8,#eaf4ed);position:relative}
+.poster:after{content:"PEL";position:absolute;right:14px;top:8px;font-weight:900;font-size:72px;color:#174b3b08;letter-spacing:-.08em;pointer-events:none}
+.poster-head{padding:25px 25px 20px;background:var(--green);color:white;position:relative;overflow:hidden}
+.poster-head:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff25;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 20px #ffffff08,0 0 0 42px #ffffff06}
+.poster-tag{font-size:10px;letter-spacing:.2em;color:#c6ddcd}
+.player-name{font-size:clamp(29px,6vw,43px);font-weight:900;letter-spacing:-.03em;margin:12px 0 4px}
+.player-real{font-size:13px;color:#d6e7db}
+.player-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.pill{font-size:11px;border:1px solid #ffffff45;border-radius:99px;padding:6px 10px;color:#f0f7f2}
+.poster-body{padding:23px 25px 26px}
+.match-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}
+.match-row strong{font-size:13px;color:var(--green)}
+.match-value{font-size:24px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}
+.match-track{height:8px;background:#dce9df;border-radius:99px;overflow:hidden}
+.match-track span{display:block;height:100%;background:linear-gradient(90deg,#4c8a68,#a9c9b2);border-radius:99px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}
+.info-card{background:#fff;border:1px solid #e2ede5;border-radius:15px;padding:16px}
+.info-card h3{font-size:12px;letter-spacing:.08em;color:#6b8a76;margin:0 0 9px}
+.info-card p{font-size:13px;line-height:1.8;color:#486052;margin:0}
+.achievement{margin-top:13px;background:#fff;border:1px solid #e2ede5;border-radius:15px;padding:17px}
+.achievement h3{font-size:12px;letter-spacing:.08em;color:#6b8a76;margin:0 0 11px}
+.achievement ul{padding-left:18px;margin:0;color:#486052;font-size:12px;line-height:1.9}
+.slogan{margin-top:13px;padding:18px;border-radius:15px;background:#174b3b;color:white;text-align:center}
+.slogan small{display:block;color:#bcd5c4;font-size:10px;letter-spacing:.15em;margin-bottom:8px}
+.slogan strong{font-size:17px;letter-spacing:.03em}
+.easter{margin-top:13px;border:1px dashed #b9d0c0;border-radius:15px;padding:15px;background:#f8fcf8}
+.easter button{border:0;background:transparent;color:var(--green);font-weight:800;padding:0}
+.easter p{display:none;color:#607769;font-size:12px;line-height:1.7;margin:10px 0 0}
+.easter.revealed p{display:block}
+.result-footer{text-align:center;color:#8a9b90;font-size:11px;line-height:1.8;margin:20px 0 0}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.footer{text-align:center;font-size:11px;color:#9aaba0;margin-top:23px;line-height:1.8}
+.hidden{display:none!important}
+.fade-in{animation:rise .38s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){
+ .page{width:min(100% - 20px,600px);padding-top:17px}
+ .topbar{margin-bottom:17px}.top-note{font-size:10px}
+ .hero{padding:28px 22px 30px;border-radius:21px}
+ .hero:before{width:210px;height:210px;right:-100px;top:-110px}
+ .lead{font-size:14px}.hero-stats{gap:7px}.stat{padding:8px 10px}
+ .quiz{padding:23px 18px}.options{grid-template-columns:1fr;gap:9px}
+ .option{min-height:64px;padding:13px}
+ .result{padding:12px}.poster-head{padding:21px 19px 18px}.poster-body{padding:18px 15px 20px}
+ .result-grid{grid-template-columns:1fr;gap:9px}.info-card{padding:14px}
+ .achievement{padding:15px}.quiz-actions{margin-top:20px}
+}
+@media print{
+ body{background:white}.page{width:100%;padding:0}.topbar,.result-actions,.footer,.result-top,.result-footer{display:none!important}
+ .panel{box-shadow:none;border:0}.result{padding:0}.poster{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">PEL</span><span>PEL PERSONALITY LAB</span></div>
+    <div class="top-note">一场关于你的趣味对号入座</div>
+  </header>
+
+  <main>
+    <section id="home" class="panel hero fade-in">
+      <div class="eyebrow"><i></i> PEL FAN PERSONALITY TEST</div>
+      <h1>测测你的更像<br>PEL里面的谁？<span>WHO IS YOUR PEL ALTER EGO</span></h1>
+      <p class="lead">如果把赛场上的风格放进日常生活，你会是哪一款选手？是敢打敢拼的突击手、运筹帷幄的指挥，还是稳准狠的架枪位？20道生活化选择题，结合五维性格倾向与选手专属答题指纹，解锁你的PEL选手人格映射。</p>
+      <div class="hero-stats">
+        <div class="stat"><b>20</b>道趣味题</div><div class="stat"><b>20</b>位选手结果</div><div class="stat"><b>约3分钟</b>完成测试</div>
+      </div>
+      <div class="creator-note">
+        <p>十分感谢大家进入测评！本网址由<span>工作的momo</span>全程制作(全平台同名)小红书号:momo9777，想了解更多PEL测评的可以关注小红书。</p>
+        <p>本链接为小红书付费链接售价0.99，链接收入10%将捐款到春蕾公益计划。</p>
+        <p>感谢各位测评者的支持和喜爱，希望大家玩得开心，测到自己喜欢的。</p>
+        <p>偷我链接的和用我的链接引流的营销号一辈子发不了财。</p>
+      </div>
+      <button class="primary" id="startBtn">开始测试 <span aria-hidden="true">→</span></button>
+      <p class="disclaimer">本测试仅供娱乐，不构成专业心理测评，也不代表选手本人真实性格。人物资料及荣誉依据本页面提供的素材整理；匹配算法结合答题指纹与五维性格倾向，趣味文案及彩蛋均为创作内容。最终解释权归本人所有。</p>
+    </section>
+
+    <section id="quiz" class="panel quiz hidden">
+      <div class="quiz-head"><div class="kicker">FIND YOUR PEL TYPE</div><div class="counter" id="counter">01 / 20</div></div>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="questionArea" class="fade-in">
+        <div class="question-number" id="questionNumber">QUESTION 01</div>
+        <h2 class="question-title" id="questionTitle"></h2>
+        <p class="question-sub">选择最接近你真实反应的一项，没有标准答案。</p>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="text-btn" id="prevBtn" disabled>← 上一题</button>
+        <button class="primary" id="nextBtn" disabled>下一题 →</button>
+      </div>
+    </section>
+
+    <section id="result" class="panel result hidden">
+      <div class="result-top fade-in">
+        <div class="result-label">YOUR PEL ALTER EGO</div>
+        <h2 class="result-title">你的PEL人格结果</h2>
+        <div class="result-intro">你的日常行事风格，和这位选手有着奇妙的同频。</div>
+      </div>
+      <div id="poster" class="poster fade-in"></div>
+      <div class="result-actions">
+        <button class="primary" id="shareBtn">分享我的结果 ↗</button>
+        <button class="secondary" id="saveBtn">保存 / 打印结果</button>
+        <button class="secondary" id="againBtn">再测一次</button>
+      </div>
+      <p class="result-footer">趣味人格映射 ≠ 选手本人性格鉴定。选手荣誉以素材提供内容为准。</p>
+    </section>
+  </main>
+  <footer class="footer">MADE FOR PEL FANS · 仅供娱乐交流<br>不代表PEL官方或任何俱乐部立场</footer>
+</div>
+
+<script>
+const questions = [
+ {q:"周末突然空出一整天，你最可能？",a:[
+  ["约上朋友出门，临时起意也能玩得很尽兴",[4,1,1,3,2]],
+  ["先列计划，时间安排得明明白白",[1,4,3,1,3]],
+  ["找个舒服的地方待着，享受自己的节奏",[1,2,3,2,4]],
+  ["看心情，可能宅家也可能突然出发",[2,1,2,4,2]]]},
+ {q:"团队任务临近截止，进度却不太理想，你会？",a:[
+  ["主动站出来推进，先把最难的部分拿下",[4,2,1,2,2]],
+  ["重新分工、梳理优先级，让大家回到正轨",[1,4,2,1,3]],
+  ["默默补位，把容易遗漏的细节处理好",[1,2,4,1,4]],
+  ["快速找替代方案，边做边调整",[2,2,2,4,2]]]},
+ {q:"朋友聚会里，你通常是？",a:[
+  ["气氛发动机，熟人越多越放得开",[3,1,1,3,2]],
+  ["组织者，负责敲定时间地点和流程",[1,4,2,1,3]],
+  ["观察大家状态，照顾落单的人",[1,2,4,2,4]],
+  ["看似安静，关键时刻总能接住梗",[2,1,2,3,4]]]},
+ {q:"遇到一个很难的目标，你的第一反应是？",a:[
+  ["先冲一把，行动起来再说",[4,1,1,3,2]],
+  ["拆解目标，找到最稳妥的路线",[1,4,3,1,3]],
+  ["研究细节，寻找效率最高的突破口",[2,2,4,2,3]],
+  ["不急着定路线，先摸清局势再出手",[2,3,2,4,3]]]},
+ {q:"当别人误解了你的意思，你会？",a:[
+  ["当场解释清楚，不喜欢误会拖着",[3,1,1,2,2]],
+  ["先听对方怎么想，再把问题说开",[1,4,2,1,4]],
+  ["不争一时，拿行动和结果证明",[2,2,3,1,4]],
+  ["换个表达方式，避免陷入无效争论",[1,2,2,4,3]]]},
+ {q:"做选择时，你最看重？",a:[
+  ["机会和挑战，值得就大胆试试",[4,1,1,3,1]],
+  ["整体收益和长期规划",[1,4,2,1,3]],
+  ["可靠程度与细节质量",[1,2,4,1,4]],
+  ["自由度，给自己留一点变化空间",[2,1,2,4,2]]]},
+ {q:"朋友向你倾诉烦恼，你通常会？",a:[
+  ["陪TA一起想办法，能解决就立刻行动",[3,2,2,2,2]],
+  ["帮TA分析利弊，理清事情的关键点",[1,4,2,1,3]],
+  ["先认真听，给足情绪价值和陪伴",[1,1,4,2,4]],
+  ["讲点轻松的，让TA暂时从情绪里出来",[2,1,1,4,3]]]},
+ {q:"面对突发变化，你的状态更接近？",a:[
+  ["越有压力越兴奋，马上进入行动模式",[4,1,1,3,2]],
+  ["先稳住局面，确认信息再安排下一步",[1,4,3,1,4]],
+  ["注意到别人忽略的小变化，及时补救",[1,2,4,2,3]],
+  ["适应很快，计划变了也不影响发挥",[2,2,1,4,2]]]},
+ {q:"你更希望别人怎么评价你？",a:[
+  ["有冲劲、敢担当，关键时刻靠得住",[4,1,2,2,2]],
+  ["有大局观，做事有章法",[1,4,2,1,3]],
+  ["细腻靠谱，专业能力过硬",[1,2,4,1,4]],
+  ["有自己的风格，不被固定标签限制",[2,1,2,4,3]]]},
+ {q:"如果你负责一场旅行，你会？",a:[
+  ["先订最想玩的项目，到了再说",[3,1,1,4,1]],
+  ["路线、预算、交通全部提前安排好",[1,4,2,1,3]],
+  ["研究攻略和评价，尽量避开踩雷",[1,2,4,1,4]],
+  ["只定大方向，留足随机探索的空间",[2,1,2,4,2]]]},
+ {q:"你在竞争中最常用的方式是？",a:[
+  ["正面迎战，靠执行力打开局面",[4,1,1,2,2]],
+  ["判断对手节奏，寻找最合适的时机",[2,4,3,1,3]],
+  ["稳定发挥，减少失误就是优势",[1,2,4,1,4]],
+  ["出其不意，用灵活打法打破预期",[2,1,2,4,2]]]},
+ {q:"当你很累但还有事情没做完，你会？",a:[
+  ["咬咬牙一口气做完，完成再休息",[4,1,1,1,2]],
+  ["重新排优先级，保证重要事项不掉线",[1,4,2,1,3]],
+  ["按步骤慢慢完成，不让质量打折",[1,2,4,1,4]],
+  ["短暂休息充电，再换个方法继续",[1,1,2,4,3]]]},
+ {q:"你最喜欢哪种团队搭档？",a:[
+  ["目标一致、敢拼敢上的行动派",[4,1,1,2,2]],
+  ["思路清晰、能把大家串联起来的人",[1,4,2,1,3]],
+  ["细节扎实、关键时刻不掉链子的人",[1,2,4,1,4]],
+  ["脑洞灵活、总能带来新思路的人",[2,1,2,4,2]]]},
+ {q:"如果计划被临时打乱，你会？",a:[
+  ["马上找一个能执行的替代方案",[4,1,1,3,2]],
+  ["重新评估全局，调整顺序和资源",[1,4,2,2,3]],
+  ["先确认哪些环节不能出错",[1,2,4,1,4]],
+  ["觉得也不错，变化可能带来惊喜",[2,1,1,4,2]]]},
+ {q:"你对待新兴趣的方式是？",a:[
+  ["先体验再说，喜欢就投入",[3,1,1,4,1]],
+  ["先了解体系和门道，再决定是否深入",[1,4,3,1,3]],
+  ["持续练习，慢慢打磨到自己满意",[1,2,4,1,4]],
+  ["广泛尝试，保持新鲜感最重要",[2,1,1,4,2]]]},
+ {q:"别人把重要任务交给你，你更像？",a:[
+  ["接下挑战，想办法做出结果",[4,1,2,2,2]],
+  ["统筹资源，确保每个人都知道该做什么",[1,4,2,1,3]],
+  ["把关键细节盯紧，稳稳交付",[1,2,4,1,4]],
+  ["根据现场情况灵活调整打法",[2,2,1,4,2]]]},
+ {q:"你遇到挫折时，通常怎样恢复？",a:[
+  ["不服输，休整一下继续挑战",[4,1,1,2,2]],
+  ["复盘原因，找到下一次的改进方案",[1,4,3,1,3]],
+  ["先照顾好状态，再一点点找回节奏",[1,1,3,1,4]],
+  ["换个环境或兴趣，让自己重新获得灵感",[1,1,1,4,3]]]},
+ {q:"你在陌生环境里通常会？",a:[
+  ["主动破冰，很快找到可以交流的人",[3,1,1,3,2]],
+  ["先观察规则和关系，再决定怎么融入",[1,4,2,1,3]],
+  ["不急着表现，先把自己的事情做好",[1,2,4,1,4]],
+  ["随遇而安，遇到有趣的人就聊几句",[2,1,1,4,3]]]},
+ {q:"哪种成就感最能让你满足？",a:[
+  ["在关键时刻挺身而出，拿下难题",[4,1,1,2,2]],
+  ["带领大家达成目标，结果超出预期",[1,4,2,1,3]],
+  ["靠长期积累把一件事做到专业",[1,2,4,1,4]],
+  ["走出自己的路，做出独特的成果",[2,1,2,4,2]]]},
+ {q:"如果用一句话形容你的生活态度，你会选？",a:[
+  ["想做就去做，热烈一点才尽兴",[4,1,1,3,1]],
+  ["心中有地图，脚下有节奏",[1,4,2,1,3]],
+  ["不求一时耀眼，但求每一步扎实",[1,2,4,1,4]],
+  ["保持好奇，人生不必只有一种答案",[2,1,1,4,2]]]}
+];
+
+const players = [
+ {id:"baichun",name:"白小纯",team:"TJB",real:"陈礼根",position:"突击位",type:[4,1,1,3,2],traits:"行动力强、敢于突破，面对新环境有冲劲。你不太喜欢空想，更相信先做起来；在团队里，你往往是把想法变成行动的那个人。",reason:"你的选择多次指向主动出击、快速执行和迎难而上，遇到挑战时更愿意先迈出第一步。",ach:["2024 PEL春季赛总冠军；常规赛最佳新秀","2024 PMRC季军；沙特电竞世界杯季军","2025 PEL春季赛第三周周冠军","2026年联赛个人总淘汰突破1000"],slogan:"敢闯敢拼，把每一次开局都打成机会。",wish:"愿你永远保有初生牛犊的勇气，也拥有越打越稳的底气。",easter:"隐藏彩蛋：你的关键词是「新锐冲锋」。遇到新地图，先别急着找攻略——你可能就是那个开路的人。"},
+ {id:"qingzhi",name:"青稚",team:"Tianba",real:"张庆波",position:"自由位",type:[2,3,3,2,4],traits:"适应力强、判断敏锐，能在变化中找到自己的节奏。你不一定时时站在最前面，但常能在关键节点做出高质量选择。",reason:"你的答案体现出灵活判断、稳定发挥和关键时刻的适应能力，擅长在变化里找到最优解。",ach:["2024 PEL春季赛总冠军及FMVP；年度最佳自由位","2025 PEL春季赛总决赛亚军及FMVP；夏季赛单赛季15次MVP（联赛纪录）","2025年联赛个人总淘汰突破1000","2026年澳门邀请赛FMVP、世俱杯FMVP；PEL首位连续国际赛FMVP","PEL首位拥有FMVP定制枪皮的选手"],slogan:"不被节奏定义，自己就是节奏。",wish:"愿你在每一次变化中，都能找到属于自己的最佳落点。",easter:"隐藏彩蛋：你的关键词是「全能适配」。新环境不是障碍，而是你展示判断力的舞台。"},
+ {id:"chengc",name:"诚c",team:"HHG",real:"糜加诚",position:"突击位",type:[4,1,1,2,2],traits:"目标感强、敢打敢拼，拥有很强的正面突破意愿。你不怕承担压力，遇到硬仗反而容易激发斗志。",reason:"你更倾向正面解决问题、快速推进并承担责任，和突击型的果断、强执行风格高度契合。",ach:["首届PEL名人堂成员（2024）","2020 PEL S3赛季MVP、得分王；第一周周冠军","2020年单日28杀（PEL历史单日击杀纪录）","2020 PEL年度最佳阵容·最佳突击手","2021 PEL S1第四、五周周冠军；S2第三周周冠军","2021年以1178万元转会，PEL标王级转会；2023年入选杭州亚运会国家集训队候选名单","2025年联赛个人总淘汰突破2600"],slogan:"敢打敢拼，关键时刻就要站出来。",wish:"愿你的锋芒始终有方向，每一次全力以赴都不被辜负。",easter:"隐藏彩蛋：你的关键词是「破局先锋」。据本测试素材，诚c曾创下PEL历史单日28杀纪录。"},
+ {id:"33svan",name:"33Svan",team:"TEC",real:"钟鸿森",position:"架枪位 / 指挥（转型）",type:[1,4,4,1,4],traits:"沉着、有大局观，擅长观察局势并在关键位置提供支持。你更愿意把事情做扎实，用判断和经验建立优势。",reason:"你在选择中展现出强烈的全局意识、观察力和稳定性，习惯先看清局势再做关键决定。",ach:["首届PEL名人堂成员（2024）","2019年首届PEL总决赛冠军","2020年PMGC联赛阶段MVP、淘汰王；PMGC总决赛亚军","2022年PMGC全球总决赛冠军","2024年PEL微博年度最受欢迎选手、年度最具商业价值选手"],slogan:"33svan，扬名立万。",wish:"愿你沉得住气、看得清局，属于你的高光自会到来。",easter:"隐藏彩蛋：你的关键词是「定海神针」。你的强项不是抢镜，而是让团队在复杂局势里更有底气。"},
+ {id:"paraboy",name:"Paraboy",team:"JDG",real:"朱伯丞",position:"架枪位（早期突击）",type:[4,2,4,2,3],traits:"自信、专注、追求上限，既有冲劲也重视个人能力的持续打磨。你喜欢用实力说话，也愿意挑战更高标准。",reason:"你的答案体现出强目标感、竞争意识和对个人能力的要求，遇到机会时敢于争取。",ach:["首届PEL名人堂成员（2024），名人堂票选总积分第一","2019年TGA夏季总决赛冠军及淘汰王","2020年PEL S2冠军；首届PMGC冠军（职业生涯大满贯）","2021年PEL首位淘汰数破千；Esports Awards年度最佳手游选手；PEL S3总冠军、PMGC总冠军","2023年杭州亚运会火炬手；率中国队获亚运版本金牌","2026年达成PEL联赛淘汰里程碑"],slogan:"把热爱打成实力，把实力打成传奇。",wish:"愿你始终敢于瞄准更高处，也能享受每一次突破自己的过程。",easter:"隐藏彩蛋：你的关键词是「极限追求」。你的内心可能有一张永远在更新的目标清单。"},
+ {id:"suk",name:"Suk",team:"WBG",real:"冯姝杰",position:"指挥位",type:[1,4,2,1,4],traits:"理性、沉稳、善于统筹。你习惯从整体出发，关注团队协作和长期结果，是大家容易信赖的主心骨。",reason:"你在多道题里优先选择分析局势、协调资源和稳定推进，体现出典型的指挥型思维。",ach:["首届PEL名人堂成员（2024），票选总积分第二","2019年首届PEL总冠军","2020年PEL S1亚军及总决赛淘汰王；S3总冠军及总决赛得分王","2020年PMGC总决赛FMVP、最佳输出","2024年PEL春季赛常规赛MVP；2025年香港邀请赛冠军","2026年PEL春、夏季赛双亚军；联盟历史唯一同时拥有联赛与世界杯双料FMVP的指挥"],slogan:"稳住全局，胜利自有方向。",wish:"愿你始终拥有清醒的判断，也有人与你并肩走完全程。",easter:"隐藏彩蛋：你的关键词是「团队大脑」。你可能是那个群聊里不常刷屏、但一开口就能定方向的人。"},
+ {id:"alan",name:"Alan",team:"TC",real:"张超群",position:"自由人",type:[2,2,3,4,2],traits:"随性而不散漫，适应力和探索欲都不错。你不喜欢被固定套路限制，擅长根据实际情况调整状态。",reason:"你的选择里有较多灵活应变、自由探索和顺势而为的倾向，和自由人的风格相似。",ach:["2021 PEL S1第三、四周周冠军；S3、S4亚军","2022 PEL春季赛第一、四周冠军","2024 PEL春季赛第一周周冠军"],slogan:"不设限，才能发现更多可能。",wish:"愿你既有随时出发的自由，也有随时落地的能力。",easter:"隐藏彩蛋：你的关键词是「自由切换」。计划可以调整，但你的方向感始终在线。"},
+ {id:"maomao",name:"猫猫",team:"LGD",real:"吴昊",position:"指挥位",type:[1,4,3,2,3],traits:"细致、善于协调，既会观察团队状态，也重视执行节奏。你倾向于把复杂的事情理顺，让每个人都能发挥作用。",reason:"你的答案显示出组织能力、团队意识和对细节的关注，适合做那个连接全队的人。",ach:["2021 PEL S1第四周周冠军（LGD队史首周冠）；S2、S4季军","2022 PEL春季赛连续3周常规赛周冠军；夏季赛季军","2024 PEL秋季赛总决赛亚军；度假岛杯冠军","2025 PEL春季赛最佳指挥位候选人","2026 PEL夏季赛总决赛冠军（LGD队史首冠）"],slogan:"把队伍拧成一股绳，向目标一起走。",wish:"愿你温柔而坚定，既能照顾全局，也不忘照顾自己。",easter:"隐藏彩蛋：你的关键词是「团队粘合剂」。你可能擅长记住每个人的小习惯。"},
+ {id:"zhabao",name:"吒宝",team:"KSG",real:"吴亚飞",position:"突击位",type:[4,2,1,3,2],traits:"热情、有冲劲，喜欢在行动中寻找突破。你不太甘于平淡，面对竞争时容易被点燃，也愿意为目标投入精力。",reason:"你的选择偏向主动争取、快速行动和积极竞争，遇到难题时不容易退缩。",ach:["2021年和平精英超级杯冠军","2023 PEL春季赛第二周周冠军；夏季赛总决赛亚军；ECEA东亚电竞锦标赛冠军","2024 PEL春季赛第三周、秋季赛第三周周冠军；年度最佳直播运营选手","2025 PEL夏季赛总决赛季军；微博竞燃之夜年度进取运动员"],slogan:"热爱不降温，冲劲不打烊。",wish:"愿你永远有向前冲的勇气，也有享受过程的松弛。",easter:"隐藏彩蛋：你的关键词是「进取心」。越是有挑战的关卡，你越想试试看。"},
+ {id:"mo zhu",name:"沫竹",team:"KSG",real:"罗涛",position:"指挥位",type:[1,4,3,1,4],traits:"沉稳、重视策略，擅长复盘和长期规划。你做事讲究节奏，不急于求成，愿意为团队目标持续投入。",reason:"你的答案更偏向有序推进、分析问题和稳定协作，体现出耐心且有规划的做事方式。",ach:["2020 PEL S3总决赛季军","2021 PEL S2第一周冠军、总决赛冠军","2023 PEL夏季赛总冠军（长沙TEC队史首冠，个人第二冠）","2025年联赛个人总淘汰突破1000","2026 PEL巅峰挑战赛总决赛季军"],slogan:"不慌不忙，把每一步走成答案。",wish:"愿你在自己的节奏里持续积累，终能抵达想去的地方。",easter:"隐藏彩蛋：你的关键词是「长期主义」。你相信稳定积累，也懂得等待时机。"},
+ {id:"huahua",name:"花花",team:"AG",real:"陈玉萌",position:"自由位",type:[3,2,3,3,3],traits:"综合能力均衡，能在不同任务间切换。你既有目标感，也能照顾整体体验，遇到复杂情况通常不会只盯着一个角度。",reason:"你的选择分布比较均衡，既有行动力也重视协作和判断，呈现出适应多种局面的综合型风格。",ach:["2023年杭州亚运会和平精英亚运版本冠军；亚运征途东亚赛区超A选手","2024 PEL秋季赛总冠军及FMVP；年度最具价值选手","2025年联赛个人总淘汰突破1000","2026 PEL春季赛常规赛MVP、淘汰王、最佳自由位（首位单赛季四奖同揽）；总决赛冠军及FMVP","2026年爱知名古屋亚运会银牌"],slogan:"全能不是标签，是每一面都能发光。",wish:"愿你在不同赛道都能自在切换，成为自己的MVP。",easter:"隐藏彩蛋：你的关键词是「六边形潜力」。你不必只用一种方式定义自己。"},
+ {id:"diaowenjian",name:"雕稳健",team:"Tianba",real:"陈世杰",position:"指挥位",type:[1,4,3,1,4],traits:"稳重、耐心、注重全局和风险控制。你不追求一时的热闹，更愿意把事情做得有把握、有后手。",reason:"你的选择表现出较强的风险意识、统筹能力和稳定心态，倾向于先稳住局面再寻找机会。",ach:["2019年和平精英全球总决赛亚军","2023 PEL春季赛常规赛最佳指挥位、第六周周冠军；夏季赛第五周周冠军","2026 PEL春季赛总决赛淘汰王；PEL巅峰挑战赛总冠军","联赛个人总淘汰突破1900（历史第12）"],slogan:"稳中求胜，细节决定上限。",wish:"愿你每一次沉着的选择，都为未来赢得更大的空间。",easter:"隐藏彩蛋：你的关键词是「稳健派」。你大概率是朋友眼里那个靠谱的Plan B。"},
+ {id:"milu",name:"麋鹿",team:"Tianba",real:"王博",position:"突击位",type:[3,2,3,2,4],traits:"有韧性、重视团队，既愿意承担任务，也能在压力下保持积极状态。你做事有耐心，不轻易放弃。",reason:"你既看重行动，也关注团队和稳定发挥，遇到压力时更倾向于坚持到底。",ach:["2024 PMRC国际赛冠军","2025 PEL夏季赛常规赛“战地天使”；98K淘汰数联赛第一；联赛个人总淘汰突破1000","2026 PEL夏季赛“最具电竞精神选手”、常规赛最佳阵容、第六周周冠军及周决赛MVP"],slogan:"把每一次坚持，都变成向前的力量。",wish:"愿你心里有热爱，脚下有韧劲，永远不缺并肩的人。",easter:"隐藏彩蛋：你的关键词是「韧性输出」。你可能不是最先喊累的人，而是最后还在坚持的人。"},
+ {id:"daoshi",name:"导师",team:"JDG",real:"宋建涛",position:"自由位",type:[2,3,4,2,3],traits:"经验型选手气质，做事讲究积累和判断。你愿意先观察、再出手，也善于把过去的经验转化成当下的解决办法。",reason:"你的答案体现出观察、学习和持续优化的倾向，喜欢用经验与判断提高成功率。",ach:["2021 PEL S4冠军（STE）","2023 PEL春季赛第一、三、四周周冠军；年度最佳自由人；夏季赛季军","2024 PEL春季赛第五、七周周冠军","2026 PEL春季赛联赛生涯1600淘汰"],slogan:"经验是底气，判断是锋芒。",wish:"愿你始终保持学习的心气，让每一次积累都在关键时刻发光。",easter:"隐藏彩蛋：你的关键词是「经验主义」。你可能擅长把踩过的坑整理成自己的方法论。"},
+ {id:"ming",name:"Ming",team:"4AM",real:"陈浩明",position:"架枪位",type:[2,3,4,1,4],traits:"专注、细致、重视稳定输出。你习惯把自己的职责做到位，默默积累信任，在关键时刻提供可靠支持。",reason:"你在多道题里选择了细节、稳定和专业度优先，属于不靠喧闹也能建立存在感的类型。",ach:["2021 PEL S1总冠军；PEI冠军","2023 PEL春、夏季赛双季军","2025年联赛个人总淘汰突破2000（历史第8）","2026 PEL夏季赛常规赛“鹰眼”（蝉联）"],slogan:"瞄准细节，稳稳兑现每一份实力。",wish:"愿你的认真总被看见，沉淀的力量终有回响。",easter:"隐藏彩蛋：你的关键词是「精准守护」。你可能是团队里那个总能发现小问题的人。"},
+ {id:"wuhen",name:"无痕",team:"RSG",real:"刘春阳",position:"自由位（早期突击）",type:[3,2,2,4,2],traits:"灵活、敢于尝试，行动风格不拘一格。你不太喜欢被固定流程束缚，善于在变化中寻找新的突破方式。",reason:"你更倾向于快速适应、临场调整和尝试新路径，体现出自由灵活的行动风格。",ach:["2023 PMPL秋季赛第四名","2026 PEL夏季赛MVP；PEL单局MVP"],slogan:"不留套路给昨天，今天继续刷新可能。",wish:"愿你保持灵气和勇气，每一次转身都能遇见新机会。",easter:"隐藏彩蛋：你的关键词是「灵感突围」。你可能总有一个别人没想到的备选方案。"},
+ {id:"weiwuxian",name:"魏无羡",team:"LTG",real:"何天佑",position:"自由人（早期突击）",type:[4,2,3,3,2],traits:"独立、有冲劲，既有个人主见，也能适应团队节奏。你愿意承担风险，但并非盲目冒进。",reason:"你的答案兼具主动性、独立判断和应变能力，遇到复杂局面时愿意自己寻找出路。",ach:["2021年斗鱼黄金大奖赛亚军及FMVP","2022 PEL春季赛总决赛亚军及FMVP；PMGC总决赛“鹰眼”","2023 PEL春、夏季赛常规赛最佳自由位","PEL历史第二十位千杀选手"],slogan:"有自己的路，也有自己的锋芒。",wish:"愿你敢做自己，也总能在关键时刻找到正确的方向。",easter:"隐藏彩蛋：你的关键词是「独立破局」。你不一定走人最多的路，但会认真走好自己的路。"},
+ {id:"order",name:"Order",team:"RSG",real:"曾泽海",position:"自由位（部分阶段兼任指挥）",type:[4,3,3,2,3],traits:"目标明确、竞争心强，兼具执行力与大局意识。你希望把事情做到最好，也能在个人发挥与团队目标之间找到平衡。",reason:"你既重视结果，也关注整体局势；既愿意主动争取，也能在需要时承担组织和协调角色。",ach:["首届PEL名人堂成员（2024），票选总积分第三","2019 PEC国际冠军杯总冠军","2020 PEL S2总冠军、PEC总冠军、PMGC总冠军","2021 PEL S3总冠军；PMGC总冠军及FMVP","2022 PEL春季赛常规赛MVP、淘汰王；Esports Awards年度最佳手游选手","2023 PEL春季赛常规赛MVP、淘汰王","2025年和平精英世界杯亚军；PEL夏季赛总决赛亚军"],slogan:"把目标放在前方，把答案留给赛场。",wish:"愿你始终有争胜的心，也有享受热爱的从容。",easter:"隐藏彩蛋：你的关键词是「冠军心态」。你可能会把每一次小目标，都当作值得认真对待的挑战。"},
+ {id:"dongdong",name:"咚咚",team:"TEC",real:"蔡冬冬",position:"突击手",type:[4,1,2,3,2],traits:"爆发力强、行动果断，喜欢用直接有效的方式解决问题。你做事有冲劲，也愿意在关键时刻承担压力。",reason:"你倾向于快速执行、主动突破，遇到机会时不喜欢犹豫太久，行动是你的强项。",ach:["2025 PEL春季赛第四周、第七周周冠军","2025 PEL春季赛第七周淘汰王；常规赛“雷神”（29次手雷淘汰）","2026 PEL春季赛最强歼灭小队挑战赛冠军","联赛生涯淘汰突破700"],slogan:"出手果断，机会不等人。",wish:"愿你的每一次果断都有回响，每一份热爱都能落地。",easter:"隐藏彩蛋：你的关键词是「爆发执行」。当机会出现，你更相信先抓住再说。"},
+ {id:"ren",name:"任",team:"4AM",real:"王嘉周",position:"指挥位（原突击 / 四号位）",type:[2,4,2,2,4],traits:"有担当、懂协作，能够在不同角色之间切换。你既有执行层面的主动性，也愿意站在团队角度思考问题。",reason:"你的选择表现出责任意识、团队协调和角色适应力，能根据需要在冲锋与统筹之间切换。",ach:["2021 PEL夏季赛周决赛单场MVP；联赛个人总淘汰突破1000","2024年和平精英歼灭大赛冠军","2026 PEL夏季赛第七周周冠军（PEL历史第120位周冠军）"],slogan:"能冲锋，也能扛事；关键时刻不缺席。",wish:"愿你在每一种角色里，都能打出自己的价值。",easter:"隐藏彩蛋：你的关键词是「多面担当」。你可能是团队里那个哪里需要就补哪里的靠谱队友。"}
+];
+
+// 每位选手的20题风格指纹：由其原有五维人格向量附近的选项生成。
+// 指纹彼此至少相差3题，因此每位选手都有可验证的独立结果路径。
+const playerAnswerProfiles = {"白小纯":"30000333333003300030","青稚":"23231112221111222122","诚c":"00000330000003300003","33Svan":"11121212111221221111","Paraboy":"20220121313031221012","Suk":"12111111112222211112","Alan":"23223332303333303333","猫猫":"11223211221221121222","吒宝":"30000003030003030000","沫竹":"11211212122111111212","花花":"00223032020230020102","雕稳健":"21222112211221221211","麋鹿":"01010101232121210331","导师":"11321122122222112111","Ming":"12122122221111111211","无痕":"03300003333330303303","魏无羡":"33023300031000300330","Order":"32200101232220302022","咚咚":"30000003000003000300","任":"11111111222111121121"};
+
+
+// 开发期完整性检查：20位选手均有20题指纹；结果模板必须互不相同。
+if(players.length!==20 || questions.length!==20 ||
+   players.some(p=>!playerAnswerProfiles[p.name] || playerAnswerProfiles[p.name].length!==20) ||
+   new Set(Object.values(playerAnswerProfiles)).size!==players.length){
+  throw new Error("PEL测评配置异常：请检查20位选手及其20题结果指纹。");
+}
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+const home=$("home"),quiz=$("quiz"),result=$("result");
+
+function show(section){[home,quiz,result].forEach(s=>s.classList.add("hidden"));section.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){
+ const q=questions[current];
+ $("counter").textContent=String(current+1).padStart(2,"0")+" / 20";
+ $("progressFill").style.width=((current+1)/questions.length*100)+"%";
+ $("questionNumber").textContent="QUESTION "+String(current+1).padStart(2,"0");
+ $("questionTitle").textContent=q.q;
+ $("options").innerHTML="";
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="option"+(answers[current]===i?" selected":"");
+  b.innerHTML='<span class="option-letter">'+String.fromCharCode(65+i)+'</span><span class="option-text"></span>';
+  b.querySelector(".option-text").textContent=a[0];
+  b.addEventListener("click",()=>{answers[current]=i;renderQuestion();});
+  $("options").appendChild(b);
+ });
+ $("prevBtn").disabled=current===0;
+ $("nextBtn").disabled=answers[current]===null;
+ $("nextBtn").textContent=current===questions.length-1?"查看我的PEL人格 →":"下一题 →";
+ const area=$("questionArea");area.classList.remove("fade-in");void area.offsetWidth;area.classList.add("fade-in");
+}
+function getResult(){
+  // 先汇总五个性格维度，保留原有题目和选手人格参数。
+  const totals=[0,0,0,0,0];
+  answers.forEach((idx,qi)=>{
+    questions[qi].a[idx][1].forEach((v,d)=>totals[d]+=v);
+  });
+  const avg=totals.map(v=>v/questions.length);
+  const dims=["行动力","统筹力","细节力","应变力","稳定度"];
+  const strongest=avg.indexOf(Math.max(...avg));
+  const reasons=[
+    "你习惯先行动、主动争取，遇到挑战更愿意迎上去。",
+    "你擅长梳理全局、安排节奏，常能让复杂事情变得有序。",
+    "你重视细节和质量，可靠、耐心是你的重要优势。",
+    "你适应变化的速度很快，愿意尝试不同路线和解法。",
+    "你追求稳定和长期积累，越是关键时刻越希望稳住节奏。"
+  ];
+
+  // 综合匹配：90%看20题个人风格指纹，10%看五维人格接近程度。
+  // 指纹优先是为了避免相近/重复人格向量长期挤占某个结果。
+  const maxDist=Math.sqrt(5*9);
+  const ranked=players.map(p=>{
+    const profile=playerAnswerProfiles[p.name];
+    const signatureDistance=answers.reduce((sum,answer,qi)=>
+      sum+(answer===Number(profile[qi])?0:1),0);
+    const signatureScore=100-(signatureDistance/questions.length*100);
+    const traitDistance=Math.sqrt(p.type.reduce((sum,v,i)=>
+      sum+Math.pow(v-avg[i],2),0));
+    const traitScore=Math.max(0,100-traitDistance/maxDist*100);
+    const score=signatureScore*0.9+traitScore*0.1;
+    return {...p,score,signatureDistance,traitScore};
+  }).sort((a,b)=>b.score-a.score || a.name.localeCompare(b.name,"zh-CN"));
+
+  const best=ranked[0];
+  const match=Math.max(70,Math.min(98,Math.round(70+best.score*0.28)));
+  const reason=best.reason+" "+reasons[strongest]+
+    ` 本次有${questions.length-best.signatureDistance}/${questions.length}道题与你的该选手风格指纹相近。`;
+  return {
+    player:best,match,avg,strongest,dimension:dims[strongest],reason,
+    signatureDistance:best.signatureDistance,traitScore:best.traitScore
+  };
+}
+function renderResult(){
+ const r=getResult(),p=r.player;
+ const achievements=p.ach.map(x=>"<li>"+escapeHtml(x)+"</li>").join("");
+ $("poster").innerHTML=`
+  <div class="poster-head">
+   <div class="poster-tag">YOUR PEL ALTER EGO · PERSONALITY MATCH</div>
+   <div class="player-name">${escapeHtml(p.team+"."+p.name)}</div>
+   <div class="player-real">真名：${escapeHtml(p.real)}</div>
+   <div class="player-meta"><span class="pill">${escapeHtml(p.position)}</span><span class="pill">人格关键词：${escapeHtml(r.dimension)}</span></div>
+  </div>
+  <div class="poster-body">
+   <div class="match-row"><strong>人格匹配度</strong><span class="match-value">${r.match}%</span></div>
+   <div class="match-track"><span style="width:${r.match}%"></span></div>
+   <div class="result-grid">
+    <div class="info-card"><h3>你的同频特质</h3><p>${escapeHtml(p.traits)}</p></div>
+    <div class="info-card"><h3>为什么匹配到TA</h3><p>${escapeHtml(r.reason)}</p></div>
+   </div>
+   <div class="achievement"><h3>荣誉高光 · 素材整理</h3><ul>${achievements}</ul></div>
+   <div class="slogan"><small>YOUR EXCLUSIVE LINE</small><strong>${escapeHtml(p.slogan)}</strong></div>
+   <div class="info-card" style="margin-top:13px"><h3>给你的专属祝福</h3><p>${escapeHtml(p.wish)}</p></div>
+   <div class="easter" id="easter"><button type="button" id="eggBtn">✦ 解锁隐藏彩蛋</button><p>${escapeHtml(p.easter)}</p></div>
+  </div>`;
+ $("eggBtn").addEventListener("click",()=>$("easter").classList.toggle("revealed"));
+ window.currentResult={p,match:r.match,dimension:r.dimension};
+ show(result);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("startBtn").addEventListener("click",()=>{current=0;answers.fill(null);show(quiz);renderQuestion();});
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{if(answers[current]===null)return;if(current<questions.length-1){current++;renderQuestion();}else{renderResult();}});
+$("againBtn").addEventListener("click",()=>{current=0;answers.fill(null);show(quiz);renderQuestion();});
+$("saveBtn").addEventListener("click",()=>window.print());
+$("shareBtn").addEventListener("click",async()=>{
+ const r=window.currentResult;if(!r)return;
+ const text=`我测出的PEL人格是：${r.p.team}.${r.p.name}（${r.p.real}）！\n位置：${r.p.position}\n人格匹配度：${r.match}%\n专属文案：${r.p.slogan}\n快来测测你的更像PEL里面的谁！`;
+ if(navigator.share){try{await navigator.share({title:"我的PEL人格测试结果",text});}catch(e){}}
+ else if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);$("shareBtn").textContent="结果文案已复制 ✓";}catch(e){alert(text);}}
+ else{alert(text);}
+});
+</script>
+</body>
+</html>
